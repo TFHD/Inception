@@ -86,7 +86,7 @@ RUN apt update -y && apt upgrade -y && apt install -y nginx openssl
 
 #SETUP SSL KEY
 RUN mkdir -p /etc/nginx/ssl
-RUN openssl req -x509 -nodes -out /etc/nginx/ssl/certificate.crt -keyout /etc/nginx/ssl/certificate.key -subj "/C=FR/ST=NA/L=Angouleme/O=42/OU=42/CN=$DOMAIN_NAME/UID=sabartho"
+RUN openssl req -x509 -nodes -out /etc/nginx/ssl/certificate.crt -keyout /etc/nginx/ssl/certificate.key -subj "/C=FR/ST=NA/L=Angouleme/O=42/OU=42/CN=$DOMAIN_NAME/UID=ntome"
 
 #CREATE /var/run/nginx DIRECTORY AND COPY NGINX CONFIG
 RUN mkdir -p /var/run/nginx
@@ -109,7 +109,7 @@ Donc je préfère utiliser debian car je connais mieux l'OS et pour ce qui est d
 
 On va devoir aussi créer notre certificat SSL/TLS signé par nous-même
 
-`openssl req -x509 -nodes -out /etc/nginx/ssl/certificate.crt -keyout /etc/nginx/ssl/certificate.key -subj "/C=FR/ST=NA/L=Angouleme/O=42/OU=42/CN=$DOMAIN_NAME/UID=sabartho"`
+`openssl req -x509 -nodes -out /etc/nginx/ssl/certificate.crt -keyout /etc/nginx/ssl/certificate.key -subj "/C=FR/ST=NA/L=Angouleme/O=42/OU=42/CN=$DOMAIN_NAME/UID=ntome"`
 
 
 Pour la config de Nginx, on va devoir changer quelques valeurs pour que le conteneur réponde aux exigences du sujet 🫵
@@ -252,7 +252,7 @@ Ensuite heuuuu `envsubst < /entrypoint-initdb.d/init.sql.template > /etc/mysql/i
 
 Tout à l'heure je vous avais dit qu'on avait installé un package `gettext-base` mais je ne vous avais pas expliqué pourquoi. Eh bien `gettext-base` est un package de Ubuntu/Debian, il contient des outils de base pour la gestion de traduction, mais surtout la commande `envsubst` (= **"environment substitute"**). C’est un outil qui remplace les variables d’environnement dans des fichiers texte.
 
-Donc c'est-à-dire qu'on va changer toutes les variables d’environnement $USER, $USER1 par les vraies variables : sabartho, sabartho1 du fichier `entrypoint-initdb.d/init.sql.template` et créer ce fichier de remplacement qui se nommera `init.sql` dans `/etc/mysql/`.
+Donc c'est-à-dire qu'on va changer toutes les variables d’environnement $USER, $USER1 par les vraies variables : ntome, ntome1 du fichier `entrypoint-initdb.d/init.sql.template` et créer ce fichier de remplacement qui se nommera `init.sql` dans `/etc/mysql/`.
 
 Voici le fichier **entrypoint-initdb.d/init.sql.template** :
 

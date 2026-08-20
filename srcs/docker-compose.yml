@@ -3,7 +3,7 @@ volumes:
     name: mariadb
     driver: local
     driver_opts:
-      device: /home/sabartho/data/mariadb
+      device: /home/ntome/data/mariadb
       o: bind
       type: none
 
@@ -11,7 +11,7 @@ volumes:
     name: wordpress
     driver: local
     driver_opts:
-      device: /home/sabartho/data/wordpress
+      device: /home/ntome/data/wordpress
       o: bind
       type: none
 
@@ -19,7 +19,7 @@ volumes:
     name: adminer
     driver: local
     driver_opts:
-      device: /home/sabartho/data/adminer
+      device: /home/ntome/data/adminer
       o: bind
       type: none
   minecraft:
@@ -28,7 +28,7 @@ volumes:
     driver_opts:
       type: 'none'
       o: 'bind'
-      device: /home/sabartho/data/minecraft
+      device: /home/ntome/data/minecraft
 
 services:
   nginx:
