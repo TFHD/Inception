@@ -1,4 +1,4 @@
-LOGIN	= sabartho
+LOGIN	= ntome
 
 TPUT	= tput -T xterm-256color
 _RESET	= $(shell $(TPUT) sgr0)
